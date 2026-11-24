@@ -101,14 +101,19 @@ How:
 Pick the model with `profile`, not `provider`. `subagent_presets` lists each profile's model, effort
 and "when to use" notes. Pass `thinking` only to change the effort for one call.
 
+**Images need a Claude model.** The OpenAI models on Bedrock (Sol, Astra, Terra, and so the `sol`,
+`sonnet`, `astra` and `terra` profiles) take text only. Send screenshots, diagrams, mockup renders
+and any other image input to `haiku`, or to `sonnet-long` or `opus` when the task needs more depth.
+A Sol session that must look at an image delegates that step to a Claude profile.
+
 | Profile | Use for |
 |---|---|
 | `opus` | The Anthropic review pass, the hardest coding tasks, the advisor for Astra sessions |
 | `sol` | GPT-6.2 Sol at high: the OpenAI review pass, cross-vendor checks |
 | `sonnet` | GPT-6.2 Sol at medium (name kept for skills): implementation from a clear spec, coordinators, research scouts |
 | `sonnet-long` | Claude Sonnet 5.5 at high: the same work when it needs more than 272K tokens of context |
-| `haiku` | Cheap scoped subagents: search, triage, summaries, extraction |
-| `terra` | Screenshots and diagrams, drafting text, moderate coding |
+| `haiku` | Cheap scoped subagents: search, triage, summaries, extraction, screenshots and diagrams |
+| `terra` | Drafting text, moderate coding (text only) |
 | `astra` | GPT-6.2 Astra at xhigh: the advisor for Sol and Opus sessions, high-stakes second opinions |
 
 Model choice follows published Bedrock list prices and public benchmarks (Vals AI, Arena, Artificial
