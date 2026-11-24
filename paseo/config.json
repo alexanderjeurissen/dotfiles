@@ -77,7 +77,10 @@
     },
     "relay": {
       "enabled": false
-    }
+    },
+    "hostnames": [
+      ".ts.net"
+    ]
   },
   "app": {
     "baseUrl": "https://app.paseo.sh"
