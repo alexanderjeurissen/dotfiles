@@ -22,7 +22,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-sol",
         "thinkingOptionId": "high",
-        "notes": "OpenAI GPT-6.2 Sol ($2/$10; input 2x and output 1.5x above 272K). Use for the OpenAI code-review pass and independent cross-vendor checks of diffs and scripts. Not for open-ended architecture or trivial edits. Text only on Bedrock: no images; use a Claude profile (haiku, sonnet-long, opus) for screenshots, diagrams or any image input."
+        "notes": "OpenAI GPT-6.2 Sol ($2/$10; input 2x and output 1.5x above 272K). Use for the OpenAI code-review pass and independent cross-vendor checks of diffs and scripts. Not for open-ended architecture or trivial edits."
       },
       {
         "id": "agent_profile_sonnet",
@@ -31,7 +31,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-sol",
         "thinkingOptionId": "medium",
-        "notes": "Name kept for skill compatibility; runs GPT-6.2 Sol at medium ($2/$10), which outscores Sonnet 5.5 at the same price. Use for implementation from a clear spec, scoped fixes, tests and docs, coordinators (plan, delegate, merge, post) and research scouts. Keep the brief and context under 272K tokens. Not for deep debugging or critical review. Text only on Bedrock: no images; use a Claude profile (haiku, sonnet-long, opus) for screenshots, diagrams or any image input."
+        "notes": "Name kept for skill compatibility; runs GPT-6.2 Sol at medium ($2/$10), which outscores Sonnet 5.5 at the same price. Use for implementation from a clear spec, scoped fixes, tests and docs, coordinators (plan, delegate, merge, post) and research scouts. Keep the brief and context under 272K tokens. Not for deep debugging or critical review."
       },
       {
         "id": "agent_profile_sonnet_long",
@@ -49,7 +49,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-astra",
         "thinkingOptionId": "xhigh",
-        "notes": "OpenAI flagship GPT-6.2 Astra ($8/$40). At xhigh it matches its max score with 41% of the tokens and outscores Opus at under half the cost per task. Use as the advisor for Sol and Opus sessions, a second opinion before a high-stakes decision, when Opus and Sol disagree, or the hardest reasoning. Not for bulk work. Text only on Bedrock: no images; use a Claude profile (haiku, sonnet-long, opus) for screenshots, diagrams or any image input."
+        "notes": "OpenAI flagship GPT-6.2 Astra ($8/$40). At xhigh it matches its max score with 41% of the tokens and outscores Opus at under half the cost per task. Use as the advisor for Sol and Opus sessions, a second opinion before a high-stakes decision, when Opus and Sol disagree, or the hardest reasoning. Not for bulk work."
       },
       {
         "id": "agent_profile_terra",
@@ -58,7 +58,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.1-terra",
         "thinkingOptionId": "medium",
-        "notes": "OpenAI fast, cheap model ($1/$5). Use for drafting PR or issue text, and moderate coding. Not for architecture, hard debugging or subtle review. Text only on Bedrock: no images; use a Claude profile (haiku, sonnet-long, opus) for screenshots, diagrams or any image input."
+        "notes": "OpenAI fast, cheap model ($1/$5). Use for screenshots and diagrams, drafting PR or issue text, and moderate coding. Not for architecture, hard debugging or subtle review."
       },
       {
         "id": "agent_profile_haiku",
@@ -67,7 +67,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.anthropic.claude-haiku-5-5",
         "thinkingOptionId": "medium",
-        "notes": "Anthropic cheapest model ($0.10/$0.50 up to 100K-token prompts). Default cheap subagent and the cheap pick for screenshots and diagrams (the OpenAI models take no images on Bedrock): codebase search, log and CI triage, summaries for a parent agent, extraction, classification, small edits from a tight spec. Pass thinking=low for search and extraction. Keep briefs tight. Not for multi-file edits, debugging or anything that goes straight into a commit."
+        "notes": "Anthropic cheapest model ($0.10/$0.50 up to 100K-token prompts). Default cheap subagent: codebase search, log and CI triage, summaries for a parent agent, extraction, classification, small edits from a tight spec. Pass thinking=low for search and extraction. Keep briefs tight. Not for multi-file edits, debugging or anything that goes straight into a commit."
       }
     ],
     "cors": {
