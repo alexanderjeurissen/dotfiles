@@ -14,7 +14,8 @@ Do not consult for short, mechanical or clear work, and always when the user ask
 Pick the advisor by your own model (`$PI_MODEL`):
 
 - **You run on Sol or Opus** (Sol is the default): use `astra` before an approach or when an error
-  continues. It scores higher than Opus at under half the cost per task. For the check before you
+  continues. It beats Opus on the Artificial Analysis index at under half the cost per task (Opus
+  still leads Vals Terminal-Bench). For the check before you
   declare a task done, a Sol session uses `opus` instead: a different vendor catches what a
   same-vendor model shares.
 - **You run on Astra or any other model:** use `opus`.

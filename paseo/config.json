@@ -31,7 +31,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-sol",
         "thinkingOptionId": "medium",
-        "notes": "Name kept for skill compatibility; runs GPT-6.2 Sol at medium ($2/$10), which outscores Sonnet 5.5 at the same price. Use for implementation from a clear spec, scoped fixes, tests and docs, coordinators (plan, delegate, merge, post) and research scouts. Keep the brief and context under 272K tokens. Not for deep debugging or critical review."
+        "notes": "Name kept for skill compatibility; runs GPT-6.2 Sol at medium ($2/$10), the same list price as Sonnet 5.5, with scores in the same range at about a tenth of its cost per task. Use for implementation from a clear spec, scoped fixes, tests and docs, coordinators (plan, delegate, merge, post) and research scouts. Keep the brief and context under 272K tokens. Not for deep debugging or critical review."
       },
       {
         "id": "agent_profile_sonnet_long",
@@ -49,7 +49,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-astra",
         "thinkingOptionId": "xhigh",
-        "notes": "OpenAI flagship GPT-6.2 Astra ($8/$40). At xhigh it matches its max score with 41% of the tokens and outscores Opus at under half the cost per task. Use as the advisor for Sol and Opus sessions, a second opinion before a high-stakes decision, when Opus and Sol disagree, or the hardest reasoning. Not for bulk work."
+        "notes": "OpenAI flagship GPT-6.2 Astra ($8/$40). At xhigh it matches its max score with 41% of the tokens. It beats Opus on the Artificial Analysis index at under half the cost per task; Opus still leads Vals Terminal-Bench. Use as the advisor for Sol and Opus sessions, a second opinion before a high-stakes decision, when Opus and Sol disagree, or the hardest reasoning. Not for bulk work."
       },
       {
         "id": "agent_profile_terra",
