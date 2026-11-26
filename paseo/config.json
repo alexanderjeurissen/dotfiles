@@ -68,6 +68,15 @@
         "model": "amazon-bedrock/global.anthropic.claude-haiku-5-5",
         "thinkingOptionId": "medium",
         "notes": "Anthropic cheapest model ($0.10/$0.50 up to 100K-token prompts). Default cheap subagent: codebase search, log and CI triage, summaries for a parent agent, extraction, classification, small edits from a tight spec. Pass thinking=low for search and extraction. Keep briefs tight. Not for multi-file edits, debugging or anything that goes straight into a commit."
+      },
+      {
+        "id": "agent_profile_fable",
+        "name": "fable",
+        "icon": "brain",
+        "provider": "pi",
+        "model": "amazon-bedrock/global.anthropic.claude-fable-5-2",
+        "thinkingOptionId": "medium",
+        "notes": "Use for experiments with Claude Fable 5.2 when explicitly requested."
       }
     ],
     "cors": {
