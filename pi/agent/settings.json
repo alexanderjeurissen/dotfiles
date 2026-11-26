@@ -14,6 +14,7 @@
     "git:github.com/Hacker0x01/pi-bedrock-tool-result-images"
   ],
   "enabledModels": [
+    "amazon-bedrock/global.anthropic.claude-fable-5-2",
     "amazon-bedrock/global.anthropic.claude-opus-5-5",
     "amazon-bedrock/global.anthropic.claude-sonnet-5-5",
     "amazon-bedrock/global.anthropic.claude-haiku-5-5",
@@ -22,7 +23,7 @@
     "amazon-bedrock/global.openai.gpt-6.1-terra"
   ],
   "defaultProvider": "amazon-bedrock",
-  "defaultModel": "global.openai.gpt-6.2-sol",
+  "defaultModel": "global.anthropic.claude-opus-5-5",
   "defaultThinkingLevel": "medium",
   "terminal": {
     "showTerminalProgress": true
@@ -34,15 +35,5 @@
     "{\"source\":\"npm:airspeak\",\"scope\":\"user\"}": "1.1.5",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
     "{\"source\":\"npm:pi-cmux\",\"scope\":\"user\"}": "0.6.0"
-  },
-  "compaction": {
-    "modelOverrides": {
-      "amazon-bedrock/global.openai.gpt-6.2-sol": {
-        "reserveTokens": 790000
-      },
-      "amazon-bedrock/global.openai.gpt-6.2-astra": {
-        "reserveTokens": 790000
-      }
-    }
   }
 }

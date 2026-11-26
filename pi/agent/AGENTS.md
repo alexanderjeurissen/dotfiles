@@ -13,15 +13,11 @@ Do not consult for short, mechanical or clear work, and always when the user ask
 
 Pick the advisor by your own model (`$PI_MODEL`):
 
-- **You run on Sol or Opus** (Sol is the default): use `astra` before an approach or when an error
-  continues. It beats Opus on the Artificial Analysis index at under half the cost per task (Opus
-  still leads Vals Terminal-Bench). For the check before you
-  declare a task done, a Sol session uses `opus` instead: a different vendor catches what a
-  same-vendor model shares.
-- **You run on Astra or any other model:** use `opus`.
+- **You run on Opus** (the default): use `sol`, a different vendor at a lower price.
+- **You run on any other model:** use `opus`.
 
 ```js
-subagent_run({ name: "advisor", role: "scout", profile: "astra", prompt: <brief> }) // see the rules above for "opus"
+subagent_run({ name: "advisor", role: "scout", profile: "sol", prompt: <brief> }) // "opus" if you are not Opus
 ```
 
 Then `subagent_wait` for it.
@@ -65,8 +61,7 @@ Delegate:
 - **Log, CI and test-output triage**, and summaries of long threads, diffs or docs (`haiku`).
 - **Research**: web or doc lookups, comparing options, checking versions (`sonnet`).
 - **Independent tracks** of a larger task, one subagent each, run in parallel (`sonnet`).
-- **Verification** with fresh eyes: reviewing your own change, checking a claim (`sol`, or `astra`
-  when it is high-stakes).
+- **Verification** with fresh eyes: reviewing your own change, checking a claim (`opus` or `sol`).
 
 Do it yourself when the work is a few tool calls, when steps depend tightly on each other, or when
 it is a decision or an outward-facing action (posting, committing, messaging).
@@ -74,16 +69,16 @@ it is a decision or an outward-facing action (posting, committing, messaging).
 How:
 
 - Start independent subagents together, then keep working. Paseo wakes you when each finishes;
-  use `subagent_wait` only when you need the result now.
+  use `subagent_wait` only when you need the result now, and always with `wait_ms: 240000` or less.
+  The default 300 s outlasts the 5-minute prompt cache, so a wait that times out re-writes your
+  whole context at the cache-write price.
 - Pick the cheapest profile that fits. Up to 8 active subagents at a time (the tool's limit per agent).
 - The brief must stand alone: goal, paths, constraints, the exact output wanted.
 - Speed comes from turn count, not from the model. A subagent costs about 10 s to start, and each
   tool round trip costs 3-6 s, at any thinking level. To cut turns, name the exact files and
   commands in the brief, and tell the child to batch independent reads and searches into one
   `codemode` call. `opus` is the slowest per turn; prefer `haiku` or `sol` when a scout must be fast.
-- Keep a `haiku` prompt under 100K tokens (its rates are 5x above that). Keep a Sol or Astra
-  context under 272K (input 2x and output 1.5x above that, for the whole request). Work that cannot
-  fit in 272K goes to `sonnet-long`, which has no long-context surcharge.
+- Keep a `haiku` prompt under 100K tokens (its rates are 5x above that).
 - Ask for long results in a file and the path in the reply: the finish notification truncates at
   4,000 characters. Use `~/.local/state/subagents/<skill-or-task>/<slug>/<unit>.md`, one file per
   child, and ask for a one-line verdict plus the path as the reply. Never `/tmp`: macOS empties it on
@@ -104,17 +99,13 @@ and "when to use" notes. Pass `thinking` only to change the effort for one call.
 
 | Profile | Use for |
 |---|---|
-| `opus` | The Anthropic review pass, the hardest coding tasks, the advisor for Astra sessions |
-| `sol` | GPT-6.2 Sol at high: the OpenAI review pass, cross-vendor checks |
-| `sonnet` | GPT-6.2 Sol at medium (name kept for skills): implementation from a clear spec, coordinators, research scouts |
-| `sonnet-long` | Claude Sonnet 5.5 at high: the same work when it needs more than 272K tokens of context |
+| `opus` | Planning, hard debugging, the Anthropic review pass, the advisor for non-Opus sessions |
+| `sol` | The OpenAI review pass, cross-vendor checks, the advisor for Opus sessions |
+| `sonnet` | Implementation from a clear spec, coordinators, research scouts |
 | `haiku` | Cheap scoped subagents: search, triage, summaries, extraction |
 | `terra` | Screenshots and diagrams, drafting text, moderate coding |
-| `astra` | GPT-6.2 Astra at xhigh: the advisor for Sol and Opus sessions, high-stakes second opinions |
-
-Model choice follows published Bedrock list prices and public benchmarks (Vals AI, Arena, Artificial
-Analysis), read 2026-11-23. None of it is measured on our own work; if a model refuses
-security content, move that task to another.
+| `astra` | Only when the user asks for `astra` by name |
+| `fable` | Only when the user asks for `fable` by name |
 
 ## Code review
 
