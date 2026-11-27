@@ -11,13 +11,18 @@ your own context hides. Consult it:
 
 Do not consult for short, mechanical or clear work, and always when the user asks.
 
-Pick the advisor by your own model (`$PI_MODEL`):
+Pick the advisor by your own model (`$PI_MODEL`), always from this table:
 
-- **You run on Opus** (the default): use `sol`, a different vendor at a lower price.
-- **You run on any other model:** use `opus`.
+| You run on | Advisor profile |
+|---|---|
+| Opus (the default) | `sol` |
+| Fable | `astra` |
+| Sol | `sonnet` |
+| Sonnet | `sol` |
+| Any other model | `opus` |
 
 ```js
-subagent_run({ name: "advisor", role: "scout", profile: "sol", prompt: <brief> }) // "opus" if you are not Opus
+subagent_run({ name: "advisor", role: "scout", profile: <advisor profile from the table>, prompt: <brief> })
 ```
 
 Then `subagent_wait` for it.
@@ -99,12 +104,12 @@ and "when to use" notes. Pass `thinking` only to change the effort for one call.
 
 | Profile | Use for |
 |---|---|
-| `opus` | Planning, hard debugging, the Anthropic review pass, the advisor for non-Opus sessions |
-| `sol` | The OpenAI review pass, cross-vendor checks, the advisor for Opus sessions |
-| `sonnet` | Implementation from a clear spec, coordinators, research scouts |
+| `opus` | Planning, hard debugging, the Anthropic review pass, the advisor for sessions the Advisor table does not list |
+| `sol` | The OpenAI review pass, cross-vendor checks, the advisor for Opus and Sonnet sessions |
+| `sonnet` | Implementation from a clear spec, coordinators, research scouts, the advisor for Sol sessions |
 | `haiku` | Cheap scoped subagents: search, triage, summaries, extraction |
 | `terra` | Screenshots and diagrams, drafting text, moderate coding |
-| `astra` | Only when the user asks for `astra` by name |
+| `astra` | The advisor for Fable sessions; otherwise only when the user asks for `astra` by name |
 | `fable` | Only when the user asks for `fable` by name |
 
 ## Code review

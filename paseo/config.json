@@ -13,7 +13,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.anthropic.claude-opus-5-5",
         "thinkingOptionId": "high",
-        "notes": "Anthropic flagship ($4/$20). Use for planning and architecture, migrations, root-causing hard bugs, the advisor for sessions not running on Opus, the Anthropic code-review pass and high-stakes prose. Not for mechanical edits or bulk work."
+        "notes": "Anthropic flagship ($4/$20). Use for planning and architecture, migrations, root-causing hard bugs, the advisor for sessions the AGENTS.md advisor table does not list, the Anthropic code-review pass and high-stakes prose. Not for mechanical edits or bulk work."
       },
       {
         "id": "agent_profile_sol",
@@ -22,7 +22,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-sol",
         "thinkingOptionId": "high",
-        "notes": "OpenAI GPT-6.2 Sol ($2/$10; input 2x and output 1.5x above 272K). Use for the OpenAI code-review pass and independent cross-vendor checks of diffs and scripts, and the advisor for sessions running on Opus. Not for open-ended architecture or trivial edits."
+        "notes": "OpenAI GPT-6.2 Sol ($2/$10; input 2x and output 1.5x above 272K). Use for the OpenAI code-review pass and independent cross-vendor checks of diffs and scripts, and the advisor for Opus and Sonnet sessions. Not for open-ended architecture or trivial edits."
       },
       {
         "id": "agent_profile_sonnet",
@@ -31,7 +31,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.anthropic.claude-sonnet-5-5",
         "thinkingOptionId": "medium",
-        "notes": "Anthropic balanced model ($2/$10). Use for implementation from a clear spec, scoped fixes, tests and docs, coordinators (plan, delegate, merge, post) and research scouts. Not for deep debugging or critical review."
+        "notes": "Anthropic balanced model ($2/$10). Use for implementation from a clear spec, scoped fixes, tests and docs, coordinators (plan, delegate, merge, post), research scouts and the advisor for Sol sessions. Not for deep debugging or critical review."
       },
       {
         "id": "agent_profile_astra",
@@ -40,7 +40,7 @@
         "provider": "pi",
         "model": "amazon-bedrock/global.openai.gpt-6.2-astra",
         "thinkingOptionId": "xhigh",
-        "notes": "OpenAI flagship GPT-6.2 Astra ($8/$40). Use only for a second opinion before a high-stakes, hard-to-reverse decision, when Opus and Sol disagree, or for the hardest reasoning. Run it only when the user asks or approves."
+        "notes": "OpenAI flagship GPT-6.2 Astra ($8/$40). Use only for a second opinion before a high-stakes, hard-to-reverse decision, when Opus and Sol disagree, or for the hardest reasoning, and the advisor for Fable sessions. Otherwise run it only when the user asks or approves."
       },
       {
         "id": "agent_profile_terra",
