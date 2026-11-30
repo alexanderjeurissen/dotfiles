@@ -104,8 +104,8 @@ and "when to use" notes. Pass `thinking` only to change the effort for one call.
 
 | Profile | Use for |
 |---|---|
-| `opus` | Planning, hard debugging, the Anthropic review pass, the advisor for sessions the Advisor table does not list |
-| `sol` | The OpenAI review pass, cross-vendor checks, the advisor for Opus and Sonnet sessions |
+| `opus` | Planning, hard debugging, the Purpose review pass, the advisor for sessions the Advisor table does not list |
+| `sol` | The Proof review pass, cross-vendor checks, the advisor for Opus and Sonnet sessions |
 | `sonnet` | Implementation from a clear spec, coordinators, research scouts, the advisor for Sol sessions |
 | `haiku` | Cheap scoped subagents: search, triage, summaries, extraction |
 | `terra` | Screenshots and diagrams, drafting text, moderate coding |
@@ -115,5 +115,5 @@ and "when to use" notes. Pass `thinking` only to change the effort for one call.
 ## Code review
 
 For a review of an MR, PR, branch or diff, use the `code-review` skill where it exists. It
-starts one coordinator subagent that runs an Opus, a Sol and a ponytail pass, merges them and posts. Do not
+starts one coordinator subagent that runs a Purpose (opus), a Proof (sol) and a Lean (sonnet) pass, merges them and posts. Do not
 review a change you wrote in this session.
