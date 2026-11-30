@@ -1,10 +1,9 @@
 {
   "lastChangelogVersion": "1.5.0",
-  "theme": "modus-vivendi",
+  "theme": "dark",
   "packages": [
     "npm:pi-lens",
     "npm:airspeak",
-    "npm:@duarteocarmo/pi-modus-themes",
     "npm:pi-web-access",
     "npm:pi-cmux",
     "git:github.com/Hacker0x01/pi-bedrock-sso",
