@@ -7,7 +7,6 @@
     "npm:pi-web-access",
     "npm:pi-cmux",
     "git:github.com/Hacker0x01/pi-bedrock-sso",
-    "git:github.com/DietrichGebert/ponytail",
     "npm:pi-paseo-subagent",
     "npm:pi-ask-user",
     "git:github.com/Hacker0x01/pi-bedrock-tool-result-images"
